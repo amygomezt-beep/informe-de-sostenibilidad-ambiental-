@@ -1,21 +1,14 @@
-# Micrositio de Auditoría de Sostenibilidad — OCENSA S.A.
+# Micrositio de Aseguramiento de Sostenibilidad - Ocensa 2025
 
-Este repositorio contiene un micrositio web interactivo y adaptable diseñado para presentar el análisis crítico, aseguramiento no financiero y contrastación con la realidad del **Informe de Sostenibilidad 2025 de Ocensa**.
+Este es un producto interactivo y estático diseñado como tablero de control analítico para la visualización del estudio de caso correspondiente a **Ocensa S.A. (Vigencia 2025)**.
 
-## Estructura de Archivos
-* `index.html`: Estructura base del micrositio organizado en las tres fases metodológicas del aseguramiento.
-* `style.css`: Estilos visuales optimizados para lectura y adaptabilidad móvil.
-* `data.js`: Base de datos estructurada con las evidencias extraídas del caso de estudio de sostenibilidad.
-* `app.js`: Lógica de renderizado y manipulación del DOM en tiempo de ejecución.
+## Instrucciones de Apertura Local
+1. Extraiga el archivo `.zip` descargado en una carpeta local de su computadora.
+2. Dé doble clic sobre el archivo `index.html` para abrir la interfaz directamente en su navegador web preferido (Chrome, Edge, Firefox, Safari). No se requiere base de datos ni servidores.
 
-## Instrucciones de Despliegue Local
-1. Descargue o extraiga los archivos en una carpeta local en su computadora.
-2. Haga doble clic sobre el archivo `index.html` para abrirlo en cualquier navegador web moderno (Google Chrome, Mozilla Firefox, Microsoft Edge, Safari).
-3. No requiere la instalación de servidores locales (`Node.js`, `Apache`, etc.) ni bases de datos externas.
-
-## Publicación en GitHub Pages
-1. Suba los archivos de manera directa a un repositorio público en su cuenta de GitHub.
-2. Diríjase a la sección de **Settings** (Configuración) de su repositorio.
-3. En el menú lateral izquierdo, seleccione **Pages**.
-4. En el apartado *Build and deployment*, escoja la rama `main` o `master` y la carpeta `/root`.
-5. Guarde los cambios. En un lapso de 1 a 2 minutos, GitHub le proporcionará la URL pública para acceder a la aplicación web interactiva en producción.
+## Despliegue en GitHub Pages
+1. Cree un nuevo repositorio público en GitHub.
+2. Suba todos los archivos de esta carpeta (`index.html`, `style.css`, `data.js`, `app.js`) a la raíz del repositorio.
+3. Diríjase a **Settings** (Configuración) > **Pages** en el menú lateral.
+4. En la sección *Build and deployment*, elija la rama principal (`main` o `master`) y la carpeta `/ (root)`, luego presione **Save**.
+5. Tras unos minutos, GitHub le proveerá el enlace público del micrositio interactivo.

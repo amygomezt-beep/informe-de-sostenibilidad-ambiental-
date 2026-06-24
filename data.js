@@ -1,127 +1,111 @@
+/**
+ * data.js - Datos estructurados del caso Ocensa 2025
+ * Asignatura: Aseguramiento de Información de Sostenibilidad
+ */
 const sostenibilidadData = {
   perfilCaso: {
     organizacion: "Ocensa (Oleoducto Central S.A.)",
     sector: "Hidrocarburos / Transporte de Petróleo",
     informe: "Informe de Gestión y Sostenibilidad 2025",
-    anio: "2025",
+    año: "2025",
     estandar: "Estándares GRI (Global Reporting Initiative)",
-    sintesis: "Auditoría socioambiental y de aseguramiento sobre el transporte de crudo en Colombia, vinculando la operación con los incidentes registrados en el Atlas Global de Justicia Ambiental.",
-    problema: "Evaluación de la veracidad, trazabilidad y correspondencia financiera de las declaraciones de sostenibilidad frente a impactos históricos de derrames en el Golfo de Morrosquillo.",
-    actividadEconomica: "Transporte de petróleo crudo por tuberías de alta presión.",
-    territorios: "Colombia (Con infraestructura crítica en la zona de Coveñas y el Golfo de Morrosquillo). Presencia en 49 municipios.",
-    gruposInteres: "Comunidades locales, autoridades ambientales, trabajadores, accionistas y proveedores.",
-    conflictoAsociado: "Derrame de crudo en el Golfo de Morrosquillo registrado en el EJAtlas.",
-    fuenteSeleccion: "Atlas Global de Justicia Ambiental (EJAtlas, 2023)"
+    fuenteSeleccion: "Atlas de Justicia Ambiental (EJAtlas)",
+    conflictoAsociado: "Derrame de crudo en el Golfo de Morrosquillo (Coveñas)",
+    gruposInteres: ["Comunidades locales", "Pescadores", "Comerciantes", "Empresarios turísticos", "Autoridades ambientales"],
+    problemaJustificacion: "Evaluación de la veracidad, trazabilidad y correspondencia financiera/ambiental de los reportes corporativos frente a impactos reales e históricos en zonas de alta vulnerabilidad ecosistémica."
   },
   materialidadGeneral: {
-    enfoque: "Doble Materialidad",
-    descripcion: "Considera tanto los impactos que sus operaciones generan sobre el medio ambiente y la sociedad (materialidad de impacto), como los riesgos y oportunidades financieras que estos asuntos representan para el negocio (materialidad financiera).",
-    proceso: "Identificación y priorización de impactos a lo largo de la cadena de valor del oleoducto, validados bajo lineamientos de los Estándares GRI."
+    enfoque: "Doble Materialidad (Impacto y Financiera)",
+    descripcion: "La organización identifica y gestiona temas materiales clasificados según su naturaleza de impacto, financieros o de gestión eficiente para equilibrar los requerimientos de sus grupos de interés con la viabilidad del negocio.",
+    clasificacion: {
+      materialidadImpacto: ["Biodiversidad y servicios ecosistémicos", "Ciberseguridad y seguridad de la información", "Cambio climático", "Salud ocupacional", "Territorios sostenibles"],
+      dobleMaterialidad: ["Seguridad industrial y de procesos", "Talento humano", "Sostenibilidad financiera"],
+      gestionEficiente: ["Agua", "Materiales y residuos"],
+      materialidadFinanciera: ["Ética y transparencia", "Cadena de abastecimiento responsable"]
+    }
   },
   temasMateriales: [
     {
       id: "agua",
-      nombre: "Agua y Efluentes",
-      razonSeleccion: "Recurso crítico por el alto riesgo de afectación de cuerpos hídricos por la actividad de transporte de hidrocarburos.",
-      articulacionEstrategica: "Orientada al uso eficiente del recurso, el aprovechamiento de aguas lluvias y el avance hacia la autosostenibilidad hídrica.",
-      gestionReportada: "Implementación de sistemas de captación de aguas lluvias y optimización de plantas de tratamiento.",
-      politicasProgramas: "Instructivo de cuantificación de Huella del Agua según ISO 14046 y verificación de Huella Hídrica Total Directa e Indirecta.",
+      nombre: "Agua",
+      razonSeleccion: "Eje crítico en el transporte de hidrocarburos debido al riesgo constante de contaminación hídrica y vertimientos operativos.",
+      articulacionEstrategia: "Uso eficiente del recurso hídrico, aprovechamiento de aguas lluvias y fortalecimiento de la autosostenibilidad hídrica.",
+      gestionReportada: "Monitoreo constante del consumo, optimización de fuentes de captación y manejo técnico de vertimientos.",
       indicadores: [
-        { codigo: "GRI 303-3", nombre: "Extracción de agua", cumplido: true, detalle: "Disminución de 32.69 ML en 2023 a 28.08 ML en 2025 (reducción del 14%)." },
-        { codigo: "GRI 303-4", nombre: "Vertido de agua", cumplido: true, detalle: "Disminución de 302.86 ML (2024) a 74.10 ML (2025). Nota: Variación por cambios metodológicos." },
-        { codigo: "GRI 303-5", nombre: "Consumo de agua", cumplido: true, detalle: "Medido mediante Huella Hídrica Total Directa e Indirecta verificada." }
+        { codigo: "GRI 303-3", nombre: "Extracción de agua", cumplimiento: "SI", detalle: "Reporta volumen total desagregado por fuente (superficial, subterránea y terceros)." },
+        { codigo: "GRI 303-4", nombre: "Vertido de agua", cumplimiento: "PARCIAL", detalle: "Informa volúmenes y variaciones, pero presenta limitaciones en el detalle completo de los destinos finales de descarga." },
+        { codigo: "GRI 303-5", nombre: "Consumo de agua", cumplimiento: "SI", detalle: "Muestra reducción del consumo total asociado a estrategias de eficiencia y reutilización pluvial." }
       ],
-      resultados: "80% de las estaciones y facilidades operativas alcanzaron la condición de autosostenibles en agua en 2025.",
-      evidenciaPaginas: "Reportado y verificado en el cuerpo principal del informe hídrico.",
-      evaluacionCritica: "Suficiente en datos de captación, pero requiere rigurosidad en la aclaración de las métricas de vertimientos para evitar falsas conclusions de eco-eficiencia.",
-      vaciosOmisiones: "La reducción drástica de vertimientos obedece a un cambio metodológico de medición y no a una mitigación real en sitio.",
-      recomendaciones: "Mantener series históricas paralelas cuando ocurran cambios metodológicos para garantizar la comparabilidad real de los datos."
+      evaluacionCritica: "Existe claridad en las disminuciones de consumos, pero la opacidad parcial en los destinos de los vertimientos debilita la trazabilidad total del impacto en comunidades circundantes.",
+      vacios: "Falta de desglose específico de la caracterización físico-química de los vertimientos en el cuerpo receptor final.",
+      recomendacion: "Adoptar de forma rigurosa la divulgación del 100% de los destinos de descarga bajo el estándar GRI 303-4."
     },
     {
-      id: "residuos",
+      id: "materiales_residuos",
       nombre: "Materiales y Residuos",
-      razonSeleccion: "Relevancia de la gestión de activos desincorporados y materiales industriales en la infraestructura de transporte.",
-      articulacionEstrategica: "Orientada hacia la economía circular, el aprovechamiento de materiales y la reincorporación de recursos a la cadena de valor.",
-      gestionReportada: "Segregación en la fuente, gestión de activos obsoletos y aplicación de esquemas de logística inversa.",
-      politicasProgramas: "Estrategia corporativa de Economía Circular y Valorización de Residuos.",
+      razonSeleccion: "Directamente ligado a la economía circular y la minimización de pasivos ambientales en la infraestructura de transporte.",
+      articulacionEstrategia: "Aprovechamiento de materiales, reincorporación a la cadena de valor y reducción de la disposición final.",
+      gestionReportada: "Segregación en la fuente, valorización, gestión de activos desincorporados y programas de logística inversa.",
       indicadores: [
-        { codigo: "GRI 306-3 (2016)", nombre: "Residuos generados", cumplido: true, detalle: "Trazabilidad completa del volumen total generado." },
-        { codigo: "GRI 306-3 (2020)", nombre: "Gestión de residuos", cumplido: true, detalle: "Reporte de destino final de los materiales." }
+        { codigo: "GRI 306-3", nombre: "Residuos generados", cumplimiento: "SI", detalle: "Divulga cantidades de residuos generados bajo seguimiento operativo." },
+        { codigo: "GRI 306-4", nombre: "Residuos no destinados a eliminación", cumplimiento: "SI", detalle: "Reporta actividades de reciclaje, reutilización y valorización de materiales." },
+        { codigo: "GRI 306-5", nombre: "Residuos destinados a eliminación", cumplimiento: "SI", detalle: "Reconoce que una proporción importante aún es enviada a eliminación final." }
       ],
-      resultados: "Mantenimiento de trazabilidad, pero con un alto porcentaje de disposición en procesos de eliminación final.",
-      evidenciaPaginas: "Sección de Economía Circular y Gestión de Residuos.",
-      evaluacionCritica: "Existe coherencia en la recolección de datos, pero el desempeño operativo contradice la ambición del discurso circular.",
-      vaciosOmisiones: "Los niveles de reutilización y reciclaje reales reportados siguen siendo bajos en proporción al volumen total enviado a eliminación.",
-      recomendaciones: "Establecer metas cuantitativas obligatorias de incremento anual para la tasa de reciclaje industrial real."
+      evaluacionCritica: "El reporte es transparente al admitir que una gran porción de residuos sigue yendo a eliminación final, demostrando coherencia interna pero un reto operativo importante.",
+      vacios: "No se detallan con precisión las brechas tecnológicas que impiden la valorización del porcentaje remanente de residuos.",
+      recomendacion: "Establecer metas cuantitativas de reducción anual para los residuos enviados a eliminación final (GRI 306-5)."
     },
     {
-      id: "clima",
-      nombre: "Cambio Climático y Emisiones",
-      razonSeleccion: "Sector expuesto a riesgos de transición regulatoria, descarbonización global y eventos climáticos físicos sobre los tubos.",
-      articulacionEstrategica: "Implementación del Plan de Descarbonización corporativo fundamentado en eficiencia energética y fuentes limpias.",
-      gestionReportada: "Inversión en infraestructura fotovoltaica y optimización operativa de los sistemas de bombeo.",
-      politicasProgramas: "Plan de Descarbonización y Estrategia de Transición Energética.",
+      id: "cambio_climatico",
+      nombre: "Cambio Climático",
+      razonSeleccion: "Sector de alta intensidad de emisiones y con compromisos globales firmes de descarbonización industrial.",
+      articulacionEstrategia: "Reducción de GEI, transición hacia energías limpias y fortalecimiento de resiliencia ante riesgos climáticos.",
+      gestionReportada: "Implementación del Plan de Descarbonización mediante proyectos de eficiencia energética y autogeneración renovable.",
       indicadores: [
-        { codigo: "GRI 305-1", nombre: "Emisiones directas (Alcance 1)", cumplido: true, detalle: "Monitoreo e inclusión en el inventario verificado." },
-        { codigo: "GRI 305-7", nombre: "Óxidos de nitrógeno y azufre", cumplido: true, detalle: "Medición de emisiones atmosféricas adicionales." }
+        { codigo: "GRI 305-1", nombre: "Emisiones directas (Alcance 1)", cumplimiento: "SI", detalle: "Mide y reporta las emisiones directas bajo control directo corporativo." },
+        { codigo: "GRI 305-2", nombre: "Emisiones indirectas (Alcance 2)", cumplimiento: "SI", detalle: "Divulga el consumo energético y las emisiones por electricidad adquirida." },
+        { codigo: "GRI 305-4", nombre: "Intensidad de emisiones de GEI", cumplimiento: "PARCIAL", detalle: "Muestra reducciones generales pero falta consolidar la relación específica frente a una unidad de referencia nítida." },
+        { codigo: "GRI 305-5", nombre: "Reducción de emisiones de GEI", cumplimiento: "SI", detalle: "Proyecta reducción de 10.772 toneladas de CO2e y generación de 24.054 MWh renovables." }
       ],
-      resultados: "Condición de Carbono Neutro alcanzada por cuarto año consecutivo. Incorporación de 12.4 MW de energía solar mediante 3 parques.",
-      evidenciaPaginas: "Capítulo de Acción por el Clima y Descarbonización.",
-      evaluacionCritica: "Alta claridad en el reporte de compensaciones, pero se debe vigilar que la neutralidad no opaque los esfuerzos de reducción real.",
-      vaciosOmisiones: "Falta mayor desglose en los planes específicos de mitigación directa para emisiones de alcance 3.",
-      recomendaciones: "Acelerar la reducción absoluta en la fuente de Alcance 1 antes de depender de la compra de bonos de carbono."
+      evaluacionCritica: "Avance significativo en métricas de reducción absoluta, aunque la medición de la intensidad de emisiones requiere mayor rigor de referencia.",
+      vacios: "Ambigüedad en la unidad de medida económica o productiva utilizada para normalizar el indicador de intensidad.",
+      recomendacion: "Definir explícitamente el denominador de intensidad (ej. barriles transportados) para alinearse completamente con el estándar GRI."
     }
   ],
   aseguramiento: {
     firma: "Deloitte",
-    criterios: "Norma Internacional ISAE 3000 y Estándares GRI específicos.",
-    alcance: "Limitado a un conjunto selecto de 15 indicadores socioambientales y operativos claves.",
+    norma: "ISAE 3000 (International Standard on Assurance Engagements 3000)",
     tipoSeguridad: "Aseguramiento Limitado",
-    opinion: "Conclusión de aseguramiento limitado, confirmando la ausencia de desviaciones materiales en los indicadores cubiertos bajo el alcance del encargo.",
-    evaluacionCritica: "El aseguramiento brinda confianza técnica en los indicadores del alcance, pero excluye las narrativas contextuales de los impactos en territorio."
+    alcance: "Limitado a indicadores seleccionados del reporte (GRI 303-3, 303-4, 303-5, 305-1, 306-3). Pag. 9.",
+    roles: "Doble rol: Revisor Fiscal de los estados financieros principales y auditor independiente del reporte de sostenibilidad.",
+    evaluacionCritica: "El alcance limitado cubre los indicadores clave analizados, generando una confianza moderada. Sin embargo, el doble rol de la firma requiere una supervisión estricta de la independencia de criterios."
   },
   contrastacionRealidad: {
-    evidenciasExternas: [
-      {
-        tema: "Gestión Ambiental e Impactos",
-        organizacionDice: "Operación limpia, reducción de captaciones hídricas y reporte de neutralidad de carbono.",
-        evidenciaExterna: "Registro en el EJAtlas del conflicto socioambiental histórico por el Derrame de Crudo en el Golfo de Morrosquillo.",
-        evaluacion: "Existe una brecha entre las métricas de eco-eficiencia interna diaria del informe y el riesgo latente acumulado en la memoria ambiental del territorio."
-      },
-      {
-        tema: "Contabilidad y Provisiones",
-        organizacionDice: "Compromiso ambiental expresado de manera declarativa en el reporte voluntario.",
-        evidenciaExterna: "Nota 3.1 de los Estados Financieros: 'Abandono de Tubos, Equipos y Otros'. Provisión contable para desmantelamiento y recuperación ambiental.",
-        evaluacion: "Coincidencia técnica positiva: Los compromisos de mitigación ambiental extrema se encuentran debidamente respaldados por pasivos estimados a valor presente en los libros financieros oficiales."
-      }
-    ]
+    evidenciaFinanciera: {
+      coincidencias: "Los estados financieros reflejan provisiones coherentes bajo la Nota 3.1 ('Abandono de Tubos, Equipos y Otros') para costos de desmantelamiento y mitigación ambiental futura.",
+      omisiones: "No existe un rubro individualizado y explícito para 'Inversión Social'. Los programas de comunidades se diluyen en gastos generales de operación ($43.386 millones) o administración ($22.353 millones)."
+    },
+    evidenciaExterna: {
+      fuente: "Noticias RCN (2014) y EJAtlas (2023)",
+      impactosNegativos: [
+        "Contaminación hídrica y afectación de playas por derrames de crudo históricos.",
+        "Reducción de la actividad pesquera artesanal y degradación de la fauna marina.",
+        "Pérdidas económicas severas en los sectores de turismo y comercio local en el Golfo de Morrosquillo.",
+        "Dependencia y presión sobre fuentes hídricas compartidas con comunidades locales."
+      ],
+      evaluacionFriction: "Mientras el informe corporativo se enfoca en métricas internas de eficiencia actuales (2025), la memoria del territorio (EJAtlas) y la prensa evidencian riesgos sistémicos históricos no completamente cerrados ante la percepción social."
+    }
   },
   hallazgos: [
-    {
-      id: 1,
-      fase: "Fase 1: Información Ambiental",
-      tema: "Agua (Vertimientos)",
-      evidenciaCorporativa: "Caída de 302.86 ML a 74.10 ML en vertimientos declarados.",
-      evidenciaExterna: "N/A (Declaración interna metodológica)",
-      nivelRiesgo: "Medio",
-      observacionTecnica: "La reducción reportada se debe a un ajuste en la metodología y tecnología de medición, no a un cambio real en el volumen físico neto vertido.",
-      recomendacion: "Evitar el uso de lenguajes de éxito ambiental corporativo en variables alteradas por un cambio de base contable o matemática."
-    },
-    {
-      id: 2,
-      fase: "Fase 3: Contrastación Financiera",
-      tema: "Inversión Social",
-      evidenciaCorporativa: "Declaración de inversiones de 9.5 millones de dólares en desarrollo territorial.",
-      evidenciaExterna: "Estados Financieros: Ausencia de una cuenta de gasto social explícita. Los montos se diluyen en costos operativos generales.",
-      nivelRiesgo: "Bajo",
-      observacionTecnica: "Dificultad de reconciliación directa entre las cifras del informe de sostenibilidad y el Estado de Resultados Integral sin notas auxiliares.",
-      recomendacion: "Crear una nota especial o anexo de contabilidad social para transparentar el flujo exacto de caja destinado a inversión comunitaria."
-    }
+    { fase: "1", tema: "Agua", tipo: "Indicadores", nivelRiesgo: "Medio", observacion: "El indicador GRI 303-4 de vertidos se cumple de manera parcial por falta de detalle en los destinos finales de descarga.", recomendacion: "Desglosar la totalidad de los efluentes por cuerpo receptor." },
+    { fase: "3", tema: "Gestión Social", tipo: "Contrastación Financiera", nivelRiesgo: "Bajo", observacion: "Ausencia de cuenta contable específica para 'Inversión Social', dificultando la trazabilidad exacta de los programas comunitarios.", recomendacion: "Crear un centro de costos o nota aclaratoria contable exclusiva para proyectos sociales territoriales." },
+    { fase: "2", tema: "Gobernanza", tipo: "Aseguramiento", nivelRiesgo: "Medio", observacion: "Concentración de funciones de auditoría financiera y verificación GRI en la misma firma externa (Deloitte).", recomendacion: "Establecer políticas claras de rotación o división de firmas para asegurar máxima independencia de criterios." },
+    { fase: "1", tema: "Cambio Climático", tipo: "Indicadores", nivelRiesgo: "Bajo", observacion: "Métrica de intensidad de emisiones (GRI 305-4) presenta cumplimiento parcial por ambigüedad conceptual en su denominador.", recomendacion: "Alinear el indicador usando como constante el volumen operativo de barriles transportados." }
   ],
   evaluacionFinal: {
-    calidadGlobal: "Alta-Media",
-    confianzaAseguramiento: "Alta (Sustentada por Deloitte bajo ISAE 3000 para los indicadores del alcance limitado).",
-    correspondenciaRealidad: "Media-Alta",
-    conclusion: "El informe de Ocensa demuestra robustez en la medición de indicadores estandarizados GRI y consistencia legal-financiera al incorporar provisiones por desmantelamiento. Sin embargo, persisten desafíos en la transparencia contextual de los cambios de método y en la conciliación directa de los montos de inversión social declarados frente al Balance General."
+    calidadInformacion: "Alta-Moderada",
+    confianzaAseguramiento: "Moderada (Debido al alcance limitado bajo ISAE 3000)",
+    correspondenciaRealidad: "Coherente en provisiones ambientales obligatorias, pero asimétrica al reflejar los impactos socioeconómicos de contingencias históricas reportadas por terceros.",
+    conclusionSintesis: "El informe demuestra un avance metodológico notable en la adopción de los estándares GRI y el reconocimiento financiero de pasivos por desmantelamiento. No obstante, para alcanzar una transparencia total, la organización debe subsanar las omisiones en el reporte detallado de vertimientos y estructurar una rendición de cuentas financiera más explícita sobre sus inversiones sociales en territorio."
   }
 };

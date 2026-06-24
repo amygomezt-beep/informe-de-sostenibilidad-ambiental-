@@ -1,182 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auditoría de Sostenibilidad - Ocensa 2025</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría de Sostenibilidad: Ocensa 2025</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="container header-flex">
-      <h1>Auditoría & Aseguramiento de Sostenibilidad</h1>
-      <span class="badge-organizacion">Caso: OCENSA S.A.</span>
-    </div>
-  </header>
-
-  <nav>
-    <div class="container nav-links">
-      <a href="#inicio" class="active">Inicio</a>
-      <a href="#perfil">Perfil</a>
-      <a href="#materialidad">Materialidad</a>
-      <a href="#temas">Temas Materiales</a>
-      <a href="#aseguramiento">Aseguramiento</a>
-      <a href="#contrastacion">Contrastación</a>
-      <a href="#hallazgos">Hallazgos</a>
-      <a href="#conclusion">Evaluación Final</a>
-    </div>
-  </nav>
-
-  <main class="container">
-    <section id="inicio" class="card card-hero">
-      <h2>Evaluación de Información No Financiera</h2>
-      <p id="sintesis-texto"></p>
-      <div class="grid-3">
-        <div class="metric-box">
-          <h3 id="txt-informe">-</h3>
-          <p>Informe Evaluado</p>
+    <header class="main-header">
+        <div class="container">
+            <h1>Panel de Evaluación de Sostenibilidad</h1>
+            <p class="subtitle">Estudio de Caso: Ocensa S.A. (Vigencia 2025)</p>
         </div>
-        <div class="metric-box">
-          <h3 id="txt-estandar">-</h3>
-          <p>Estándar Principal</p>
+    </header>
+
+    <main class="container">
+        <!-- INICIO & PERFIL -->
+        <section class="card" id="perfil-section">
+            <h2>Inicio y Perfil de la Organización</h2>
+            <div class="grid-3" id="meta-cards"></div>
+            <div class="narrative-box" id="contexto-sintesis"></div>
+        </section>
+
+        <!-- MATERIALIDAD GENERAL -->
+        <section class="card">
+            <h2>Materialidad General</h2>
+            <p id="materialidad-desc" style="margin-bottom: 15px;"></p>
+            <div class="grid-4" id="materialidad-buckets"></div>
+        </section>
+
+        <!-- EVALUACIÓN DE TEMAS MATERIALES -->
+        <section class="card">
+            <h2>Evaluación de Tres Temas Materiales Seleccionados</h2>
+            <div class="tabs-container">
+                <div class="tabs-buttons" id="tabs-nav"></div>
+                <div class="tab-content" id="tab-active-content"></div>
+            </div>
+        </section>
+
+        <!-- TABLA COMPARATIVA -->
+        <section class="card">
+            <h2>Tabla Comparativa de Temas</h2>
+            <div class="table-container">
+                <table id="tabla-comparativa">
+                    <thead>
+                        <tr>
+                            <th>Tema Material</th>
+                            <th>Estrategia</th>
+                            <th>Gestión Reportada</th>
+                            <th>Indicador Principal</th>
+                            <th>Cumplimiento</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-comparativa-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FASE 2: ASEGURAMIENTO -->
+        <section class="card">
+            <h2>Fase 2: Revisión del Informe de Aseguramiento</h2>
+            <div class="grid-2">
+                <div class="narrative-box" id="aseguramiento-datos"></div>
+                <div class="alert-box" id="aseguramiento-critica"></div>
+            </div>
+        </section>
+
+        <!-- FASE 3: CONTRASTACIÓN -->
+        <section class="card">
+            <h2>Fase 3: Contrastación con la Realidad</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Evidencia Contable Financiera</h3>
+                    <div class="narrative-box" id="realidad-financiera"></div>
+                </div>
+                <div>
+                    <h3>Evidencia Externa y Prensa</h3>
+                    <div class="narrative-box" id="realidad-externa"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATRIZ DE HALLAZGOS -->
+        <section class="card">
+            <h2>Matriz Consolidada de Hallazgos</h2>
+            <div class="filter-container">
+                <label for="filter-risk">Filtrar por Nivel de Riesgo:</label>
+                <select id="filter-risk" onchange="app.renderHallazgos(this.value)">
+                    <option value="ALL">Todos los riesgos</option>
+                    <option value="Alto">Alto</option>
+                    <option value="Medio">Medio</option>
+                    <option value="Bajo">Bajo</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fase</th>
+                            <th>Tema</th>
+                            <th>Tipo</th>
+                            <th>Nivel de Riesgo</th>
+                            <th>Observación Técnica</th>
+                            <th>Recomendación</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-hallazgos-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- EVALUACIÓN FINAL -->
+        <section class="card final-evaluation">
+            <h2>Evaluación Final de Veracidad y Coherencia</h2>
+            <div id="evaluacion-final-content"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>Fuentes documentales utilizadas: EJAtlas (2023), Ocensa (2025), Estados Financieros Auditados (2025), Noticias RCN (2014).</p>
         </div>
-        <div class="metric-box">
-          <h3 id="txt-anio">-</h3>
-          <p>Vigencia Analizada</p>
-        </div>
-      </div>
-    </section>
+    </footer>
 
-    <section id="perfil" class="card">
-      <h2>Perfil de la Organización & Contexto</h2>
-      <div class="grid-2">
-        <div>
-          <p><strong>Organización:</strong> <span id="perf-name"></span></p>
-          <p><strong>Actividad Económica:</strong> <span id="perf-act"></span></p>
-          <p><strong>Territorios de Operación:</strong> <span id="perf-terr"></span></p>
-        </div>
-        <div>
-          <p><strong>Conflicto Socioambiental Asociado:</strong> <span id="perf-conf"></span></p>
-          <p><strong>Fuente del Caso:</strong> <span id="perf-fuente"></span></p>
-          <p><strong>Grupos de Interés:</strong> <span id="perf-grupos"></span></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="materialidad" class="card">
-      <h2>Enfoque de Materialidad</h2>
-      <blockquote id="mat-enfoque"></blockquote>
-      <p id="mat-desc"></p>
-    </section>
-
-    <section id="temas">
-      <h2>Evaluación de Temas Materiales Seleccionados</h2>
-      <div id="cards-temas" class="grid-3"></div>
-
-      <h3 style="margin-top: 2rem;">Matriz Comparativa de Desempeño por Tema</h3>
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>Tema Material</th>
-              <th>Estrategia Corporativa</th>
-              <th>Gestión y Programas</th>
-              <th>Resultados Destacados</th>
-              <th>Evaluación Crítica</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-comparativo"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="aseguramiento" class="card">
-      <h2>Fase 2: Revisión del Informe de Aseguramiento Externo</h2>
-      <div class="grid-2">
-        <div>
-          <p><strong>Firma Aseguradora:</strong> <span id="aseg-firma"></span></p>
-          <p><strong>Norma de Aseguramiento:</strong> <span id="aseg-criterios"></span></p>
-          <p><strong>Tipo de Seguridad:</strong> <span class="badge" id="aseg-tipo"></span></p>
-        </div>
-        <div>
-          <p><strong>Alcance del Encargo:</strong> <span id="aseg-alcance"></span></p>
-          <p><strong>Opinión del Auditor Independiente:</strong> <span id="aseg-opinion"></span></p>
-        </div>
-      </div>
-      <div class="alert-box style-muted" style="margin-top:1rem;">
-        <p id="aseg-critica"></p>
-      </div>
-    </section>
-
-    <section id="contrastacion" class="card">
-      <h2>Fase 3: Contrastación de Declaraciones vs Reality Check</h2>
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>Dimensión / Tema</th>
-              <th>Declaración en Informe de Sostenibilidad</th>
-              <th>Evidencia Externa / Notas Financieras</th>
-              <th>Evaluación de Coherencia</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-contrastacion"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="hallazgos" class="card">
-      <h2>Matriz Consolidada de Hallazgos de Auditoría</h2>
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Fase</th>
-              <th>Tema</th>
-              <th>Evidencia Analizada</th>
-              <th>Riesgo</th>
-              <th>Observación Técnica</th>
-              <th>Recomendación de Aseguramiento</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-hallazgos"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="conclusion" class="card card-summary">
-      <h2>Evaluación Final & Conclusiones</h2>
-      <div class="grid-3">
-        <div class="metric-card">
-          <h4>Calidad Global</h4>
-          <div class="progress-bar-container"><div class="progress-bar" style="width: 85%;">85%</div></div>
-          <p style="font-size: 0.85rem; margin-top: 0.5rem;" id="eval-calidad"></p>
-        </div>
-        <div class="metric-card">
-          <h4>Confianza del Aseguramiento</h4>
-          <div class="progress-bar-container"><div class="progress-bar" style="width: 90%;">90%</div></div>
-          <p style="font-size: 0.85rem; margin-top: 0.5rem;" id="eval-confianza"></p>
-        </div>
-        <div class="metric-card">
-          <h4>Correspondencia con Realidad</h4>
-          <div class="progress-bar-container"><div class="progress-bar" style="width: 75%;">75%</div></div>
-          <p style="font-size: 0.85rem; margin-top: 0.5rem;" id="eval-correspondencia"></p>
-        </div>
-      </div>
-      <div class="alert-box" style="margin-top: 1.5rem; background-color: var(--bg-color); color: var(--text-color); border-left: 4px solid var(--primary-color);">
-        <p><strong>Dictamen de Trazabilidad:</strong> <span id="eval-conclusion"></span></p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container text-center">
-      <p>Caso de Estudio Académico — Aseguramiento de Información No Financiera. Año 2026.</p>
-    </div>
-  </footer>
-
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
